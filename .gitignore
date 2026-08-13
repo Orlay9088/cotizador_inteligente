@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Cachés de herramientas
+.pytest_cache/
+.ruff_cache/
+
+# Datos generados (se regeneran con data/import_excel.py)
+data/cotizador.db
+data/catalog.json
+
+# Sistema / editor
+Thumbs.db
+.vscode/

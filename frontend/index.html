@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cotización Inteligente</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="contenedor">
+
+        <header class="encabezado">
+            <div>
+                <h1>Cotizador Inteligente</h1>
+                <div class="sub">Motor de precios + reglas de negocio + histórico</div>
+            </div>
+            <div class="empresa" id="nombre-empresa"></div>
+        </header>
+
+        <nav class="pestanas">
+            <button id="tab-boton-cotizar" class="activa" onclick="mostrarPestana('cotizar')">Cotizar</button>
+            <button id="tab-boton-historico" onclick="mostrarPestana('historico')">Histórico</button>
+        </nav>
+
+        <!-- ==================== PESTAÑA COTIZAR ==================== -->
+        <section id="pestana-cotizar">
+            <div class="layout">
+
+                <!-- ---------- Panel de configuración ---------- -->
+                <div class="panel">
+                    <h2>Datos del cliente</h2>
+                    <div class="rejilla">
+                        <div class="grupo">
+                            <label for="cliente">Cliente *</label>
+                            <input type="text" id="cliente" placeholder="Nombre del cliente">
+                        </div>
+                        <div class="grupo">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" id="empresa" placeholder="Empresa">
+                        </div>
+                        <div class="grupo">
+                            <label for="nit">NIT</label>
+                            <input type="text" id="nit" placeholder="NIT / Cédula">
+                        </div>
+                        <div class="grupo">
+                            <label for="asesor">Asesor</label>
+                            <input type="text" id="asesor" placeholder="Nombre del asesor">
+                        </div>
+                        <div class="grupo">
+                            <label for="ciudad">Ciudad</label>
+                            <select id="ciudad"></select>
+                        </div>
+                        <div class="grupo">
+                            <label for="zona">Zona</label>
+                            <select id="zona"></select>
+                        </div>
+                        <div class="grupo">
+                            <label for="ano">Año de precios</label>
+                            <select id="ano">
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                        <div class="grupo">
+                            <label for="forma-pago">Forma de pago</label>
+                            <input type="text" id="forma-pago" placeholder="Ej: 50% anticipo, 50% contra entrega">
+                        </div>
+                    </div>
+
+                    <h3>Configuración del producto</h3>
+                    <div class="grupo">
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria"><option value="">Seleccione una categoría...</option></select>
+                    </div>
+                    <div class="grupo">
+                        <label for="producto">Producto</label>
+                        <select id="producto" disabled><option value="">Primero seleccione la categoría</option></select>
+                    </div>
+                    <div class="grupo oculto" id="grupo-referencia">
+                        <label for="referencia">Referencia</label>
+                        <select id="referencia"><option value="">Seleccione...</option></select>
+                    </div>
+                    <div class="grupo oculto" id="grupo-modelo">
+                        <label for="modelo">Modelo</label>
+                        <select id="modelo"><option value="">Seleccione...</option></select>
+                    </div>
+                    <div class="rejilla-4" id="grupo-medidas"></div>
+                    <div class="grupo oculto" id="grupo-material">
+                        <label for="material">Material</label>
+                        <select id="material"><option value="">Seleccione...</option></select>
+                    </div>
+                    <div class="grupo oculto" id="grupo-acabado">
+                        <label for="acabado">Acabado</label>
+                        <select id="acabado"><option value="">Seleccione...</option></select>
+                    </div>
+                    <div class="grupo">
+                        <label for="cantidad">Cantidad</label>
+                        <input type="number" id="cantidad" value="1" min="1" step="1">
+                    </div>
+
+                    <div class="btn-grupo">
+                        <button class="btn btn-suave" onclick="consultarPrecio()">Consultar precio</button>
+                        <button class="btn btn-primario" onclick="agregarAlCarrito()">Agregar al carrito</button>
+                    </div>
+
+                    <!-- Caja de precio consultado -->
+                    <div id="caja-precio" class="caja-precio">
+                        <div>
+                            <span id="estado-precio" class="estado-precio"></span>
+                        </div>
+                        <div class="precio-grande" id="precio-grande">$0</div>
+                        <div class="detalle" id="detalle-precio"></div>
+                        <div id="mensaje-precio"></div>
+                        <div class="btn-grupo oculto" id="acciones-precio-no-encontrado">
+                            <button class="btn btn-suave" onclick="buscarPrecioSimilar()">Buscar precio similar</button>
+                            <button class="btn btn-suave" onclick="mostrarPrecioManual(true)">Ingresar precio manual</button>
+                        </div>
+                    </div>
+
+                    <!-- Precio manual -->
+                    <div id="panel-precio-manual" class="caja-precio">
+                        <h3>Precio manual autorizado</h3>
+                        <div class="rejilla">
+                            <div class="grupo">
+                                <label for="precio-manual">Precio manual</label>
+                                <input type="number" id="precio-manual" min="0" step="0.01" placeholder="0">
+                            </div>
+                            <div class="grupo">
+                                <label for="motivo-precio-manual">Motivo / justificación</label>
+                                <input type="text" id="motivo-precio-manual" placeholder="Motivo del precio manual">
+                            </div>
+                        </div>
+                        <div class="btn-grupo">
+                            <button class="btn btn-exito" onclick="usarPrecioManual()">Usar este precio</button>
+                            <button class="btn btn-suave" onclick="mostrarPrecioManual(false)">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---------- Panel de resumen ---------- -->
+                <div class="panel">
+                    <h2>Detalle de cotización</h2>
+                    <div style="overflow-x:auto;">
+                        <table class="tabla" id="tabla-carrito">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th class="num">Cant.</th>
+                                    <th class="num">Unitario</th>
+                                    <th class="num">Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpo-carrito"></tbody>
+                        </table>
+                    </div>
+                    <div class="texto-suave" id="carrito-vacio" style="padding: 12px 0;">
+                        El carrito está vacío. Configure un producto y agréguelo.
+                    </div>
+
+                    <div class="resumen">
+                        <div class="fila-resumen">
+                            <span class="etiqueta">Subtotal productos / servicios</span>
+                            <span id="resumen-subtotal">$0</span>
+                        </div>
+                        <div class="fila-resumen">
+                            <span class="etiqueta">Descuento</span>
+                            <span>
+                                <input type="number" id="descuento" value="0" min="0" oninput="recalcularResumen()">
+                                <select id="tipo-descuento" onchange="recalcularResumen()">
+                                    <option value="PORCENTAJE">%</option>
+                                    <option value="VALOR">$</option>
+                                </select>
+                            </span>
+                        </div>
+                        <div class="fila-resumen" id="fila-alerta-descuento"></div>
+                        <div class="fila-resumen">
+                            <span class="etiqueta">Utilidad</span>
+                            <span>
+                                <input type="number" id="utilidad" value="35" min="0" oninput="recalcularResumen()">
+                                <select id="modalidad-utilidad" onchange="recalcularResumen()">
+                                    <option value="MARGEN">Margen</option>
+                                    <option value="MARKUP">Markup</option>
+                                </select>
+                            </span>
+                        </div>
+                        <div class="fila-resumen">
+                            <span class="etiqueta">Utilidad ($)</span>
+                            <span id="resumen-utilidad-valor">$0</span>
+                        </div>
+                        <div class="fila-resumen">
+                            <span class="etiqueta">Base imponible</span>
+                            <span id="resumen-base">$0</span>
+                        </div>
+                        <div class="fila-resumen">
+                            <span class="etiqueta">IVA (<span id="etiqueta-iva">19</span>%)</span>
+                            <span id="resumen-iva">$0</span>
+                        </div>
+                        <div class="fila-resumen total">
+                            <span>PRECIO FINAL</span>
+                            <span id="resumen-total">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-grupo">
+                        <button class="btn btn-exito" onclick="generarCotizacion()">Generar cotización</button>
+                        <button class="btn btn-suave" onclick="limpiarCarrito()">Limpiar carrito</button>
+                    </div>
+
+                    <div id="alerta-generar" class="alerta oculto"></div>
+
+                    <!-- Vista previa -->
+                    <div id="preview-cotizacion" class="preview-cotizacion oculto">
+                        <div class="preview-cabecera">
+                            <h3 id="preview-consecutivo">COTIZACIÓN</h3>
+                            <div class="sub" id="preview-fecha"></div>
+                        </div>
+                        <div class="preview-cuerpo" id="preview-contenido"></div>
+                        <div class="preview-total">
+                            <span>TOTAL</span>
+                            <span id="preview-total-valor">$0</span>
+                        </div>
+                        <div class="btn-grupo">
+                            <button class="btn" onclick="descargarPdf()">Ver PDF</button>
+                            <button class="btn btn-exito" onclick="descargarExcel()">Descargar Excel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PESTAÑA HISTÓRICO ==================== -->
+        <section id="pestana-historico" class="oculto">
+            <div class="panel">
+                <h2>Histórico de cotizaciones</h2>
+                <div class="btn-grupo">
+                    <button class="btn btn-suave" onclick="cargarHistorico()">Actualizar</button>
+                </div>
+                <div id="lista-historico" class="mt-12"></div>
+            </div>
+            <div id="detalle-historico" class="panel oculto">
+                <h2>Detalle de cotización</h2>
+                <div class="btn-grupo">
+                    <button class="btn" onclick="descargarPdf()">Ver PDF</button>
+                    <button class="btn btn-exito" onclick="descargarExcel()">Descargar Excel</button>
+                </div>
+                <div id="detalle-historico-contenido"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

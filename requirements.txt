@@ -1,0 +1,17 @@
+# Dependencias completas del proyecto.
+#
+# Instalación rápida:
+#     pip install -r requirements.txt
+#
+# Si solo se usa el backend (API):
+#     pip install -r backend/requirements.txt
+
+# --- Motor de precios / API ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+python-multipart>=0.0.9
+
+# --- Importación de la base maestra (Excel -> SQLite) ---
+pandas>=2.0
+openpyxl>=3.1

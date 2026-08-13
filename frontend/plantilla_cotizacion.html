@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${CONSECUTIVO} - ${EMPRESA_NOMBRE}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; font-size: 13px; line-height: 1.45; }
+        .hoja { max-width: 800px; margin: 0 auto; padding: 32px 40px; }
+        .cabecera { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #2563eb; padding-bottom: 16px; margin-bottom: 20px; }
+        .empresa h1 { font-size: 22px; color: #2563eb; letter-spacing: .5px; }
+        .empresa p { color: #64748b; font-size: 12px; margin-top: 2px; }
+        .documento { text-align: right; }
+        .documento h2 { font-size: 18px; color: #0f172a; }
+        .documento .num { font-size: 14px; font-weight: 700; color: #2563eb; margin-top: 4px; }
+        .fila { display: flex; justify-content: space-between; padding: 3px 0; }
+        .etiqueta { color: #64748b; }
+        .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-bottom: 20px; }
+        .bloque h3 { font-size: 12px; text-transform: uppercase; color: #2563eb; margin-bottom: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        th { background: #2563eb; color: #fff; text-align: left; padding: 8px 10px; font-size: 12px; }
+        td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        .num { text-align: right; }
+        .total-fila { font-weight: 700; background: #f1f5f9; }
+        .totales { width: 45%; margin-left: auto; }
+        .fila-total { display: flex; justify-content: space-between; padding: 5px 0; }
+        .fila-total.grande { font-weight: 700; font-size: 15px; color: #0f172a; border-top: 2px solid #2563eb; margin-top: 6px; padding-top: 8px; }
+        .pie { margin-top: 28px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center; }
+        .observaciones { margin-top: 16px; }
+        @media print { body { font-size: 12px; } .hoja { padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="hoja">
+        <div class="cabecera">
+            <div class="empresa">
+                <h1>${EMPRESA_NOMBRE}</h1>
+                <p>Cotización de puertas, muebles y accesorios</p>
+            </div>
+            <div class="documento">
+                <h2>COTIZACIÓN</h2>
+                <div class="num">${CONSECUTIVO}</div>
+                <div>${FECHA}</div>
+            </div>
+        </div>
+
+        <div class="datos">
+            <div class="bloque">
+                <h3>Cliente</h3>
+                <div class="fila"><span class="etiqueta">Nombre</span><span>${CLIENTE}</span></div>
+                <div class="fila"><span class="etiqueta">Empresa</span><span>${EMPRESA}</span></div>
+                <div class="fila"><span class="etiqueta">NIT</span><span>${NIT}</span></div>
+            </div>
+            <div class="bloque">
+                <h3>Entrega</h3>
+                <div class="fila"><span class="etiqueta">Ciudad</span><span>${CIUDAD}</span></div>
+                <div class="fila"><span class="etiqueta">Zona</span><span>${ZONA}</span></div>
+                <div class="fila"><span class="etiqueta">Asesor</span><span>${ASESOR}</span></div>
+                <div class="fila"><span class="etiqueta">Forma de pago</span><span>${FORMA_PAGO}</span></div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th><th>Descripción</th><th class="num">Cant.</th>
+                    <th class="num">Unitario</th><th class="num">Total</th><th>Fuente</th>
+                </tr>
+            </thead>
+            <tbody>${LINEAS}</tbody>
+        </table>
+
+        <div class="totales">
+            <div class="fila-total"><span>Subtotal</span><span>${SUBTOTAL}</span></div>
+            <div class="fila-total"><span>Descuento</span><span>-${DESCUENTO}</span></div>
+            <div class="fila-total"><span>Utilidad (${UTILIDAD_PCT}%)</span><span>${UTILIDAD}</span></div>
+            <div class="fila-total"><span>Base imponible</span><span>${BASE_IMPOSIBLE}</span></div>
+            <div class="fila-total"><span>IVA (${IVA_PCT}%)</span><span>${IVA}</span></div>
+            <div class="fila-total grande"><span>TOTAL</span><span>${TOTAL}</span></div>
+        </div>
+
+        <div class="observaciones">
+            <h3>Observaciones</h3>
+            <div>${OBSERVACIONES}</div>
+        </div>
+
+        <div class="pie">Documento generado por el Sistema de Cotización Inteligente · ${EMPRESA_NOMBRE}</div>
+    </div>
+</body>
+</html>
